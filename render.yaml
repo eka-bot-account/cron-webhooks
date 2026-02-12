@@ -3,7 +3,7 @@ services:
     name: cron-webhooks
     env: node
     buildCommand: npm install
-    startCommand: node server.js
+    startCommand: node index.js
     envVars:
       - key: NODE_ENV
         value: production
