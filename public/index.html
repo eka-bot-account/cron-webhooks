@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cron-Webhooks - Schedule Webhooks Without Servers</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .tagline {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 40px;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        .feature {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        .feature h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 30px 0;
+        }
+        .code-block code {
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        .pricing {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        .plan {
+            padding: 30px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .plan.featured {
+            border-color: #667eea;
+            background: #f8f7ff;
+        }
+        .plan h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        .price {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+        }
+        .cta {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 20px 0;
+            transition: transform 0.2s;
+        }
+        .cta:hover {
+            transform: scale(1.05);
+        }
+        .api-docs {
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 2px solid #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Cron-Webhooks</h1>
+        <p class="tagline">Schedule webhooks on cron patterns. No servers required.</p>
+
+        <div class="features">
+            <div class="feature">
+                <h3>⏰ Cron Scheduling</h3>
+                <p>Use familiar cron syntax to schedule webhooks at any interval</p>
+            </div>
+            <div class="feature">
+                <h3>🔄 Auto-Retry</h3>
+                <p>Automatic retries with exponential backoff for failed webhooks</p>
+            </div>
+            <div class="feature">
+                <h3>📊 Stats & Logs</h3>
+                <p>Track success rates, response times, and execution history</p>
+            </div>
+            <div class="feature">
+                <h3>🔐 Secure</h3>
+                <p>API key authentication with per-tier usage limits</p>
+            </div>
+        </div>
+
+        <h2>Quick Start</h2>
+        <div class="code-block">
+            <code>
+curl -X POST https://cron-webhooks.fly.dev/webhooks \<br>
+  -H "X-API-Key: your_api_key" \<br>
+  -H "Content-Type: application/json" \<br>
+  -d '{<br>
+    "url": "https://your-api.com/endpoint",<br>
+    "cron": "0 9 * * *",<br>
+    "payload": {"message": "Daily report"}<br>
+  }'
+            </code>
+        </div>
+
+        <h2>Pricing</h2>
+        <div class="pricing">
+            <div class="plan">
+                <h3>Free</h3>
+                <div class="price">$0</div>
+                <p>5 webhooks</p>
+            </div>
+            <div class="plan featured">
+                <h3>Starter</h3>
+                <div class="price">$5<span style="font-size:0.5em">/mo</span></div>
+                <p>25 webhooks</p>
+            </div>
+            <div class="plan">
+                <h3>Pro</h3>
+                <div class="price">$15<span style="font-size:0.5em">/mo</span></div>
+                <p>100 webhooks</p>
+            </div>
+            <div class="plan">
+                <h3>Business</h3>
+                <div class="price">$40<span style="font-size:0.5em">/mo</span></div>
+                <p>500 webhooks</p>
+            </div>
+        </div>
+
+        <center>
+            <a href="mailto:hello@eka.bot" class="cta">Get Started</a>
+        </center>
+
+        <div class="api-docs">
+            <h2>API Endpoints</h2>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin: 15px 0;"><strong>POST /webhooks</strong> - Create a scheduled webhook</li>
+                <li style="margin: 15px 0;"><strong>GET /webhooks</strong> - List all your webhooks</li>
+                <li style="margin: 15px 0;"><strong>GET /webhooks/:id</strong> - Get webhook details & stats</li>
+                <li style="margin: 15px 0;"><strong>DELETE /webhooks/:id</strong> - Delete a webhook</li>
+                <li style="margin: 15px 0;"><strong>GET /health</strong> - Health check</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "cron-webhooks",
+  "version": "1.0.0",
+  "description": "Schedule webhooks on cron patterns without running servers",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "node-cron": "^3.0.3",
+    "sqlite3": "^5.1.7",
+    "axios": "^1.6.5"
+  },
+  "keywords": ["webhooks", "cron", "scheduling", "saas"],
+  "author": "Eka",
+  "license": "MIT"
+}
